@@ -10,6 +10,7 @@ PYLINT_VERSION := 4.1.3
 #ENV_FILE_PATH ?= $(PWD)/tests/sample_apps/.env
 
 clean:
+	docker run --rm -v $$(pwd):/data alpine sh -c 'find /data/src -type d \( -name build -o -name dist -o -name "*.egg-info" \) -prune -exec rm -rf {} + 2>/dev/null; true'
 	rm -rf src/core/build
 	rm -rf src/core/dist
 	rm -rf src/core/*.egg-info
@@ -25,8 +26,8 @@ clean:
 
 lint: clean
 	rm -f lint.err
-	docker run -t --rm -v $$(pwd):/data -w /data --entrypoint /bin/sh $(PYLINT_DOCKER_IMAGE) \
-			-c 'pip install pylint==$(PYLINT_VERSION) -r requirements-test.txt && pylint -j 0 accelbyte_py_sdk || exit $$(( $$? & (1+2+32) ))' || touch lint.err
+	docker run -t --rm --user $$(id -u):$$(id -g) --env HOME=/tmp -v $$(pwd):/data -w /data --entrypoint /bin/sh $(PYLINT_DOCKER_IMAGE) \
+			-c 'pip install pylint==$(PYLINT_VERSION) -r requirements-test.txt && python -m pylint -j 0 accelbyte_py_sdk || exit $$(( $$? & (1+2+32) ))' || touch lint.err
 #	find samples -type f -iname __init__.py -exec sh -c 'DIR="$$(dirname "{}")" && [ -f "$$DIR/../__init__.py" ] || echo "$$DIR"' \; | while read DIR; do \
 #			echo "# $$DIR"; \
 #			docker run -t --rm -v $(PWD):/data -w /data/$$DIR --entrypoint /bin/sh $(PYLINT_DOCKER_IMAGE) \
@@ -60,6 +61,7 @@ test_core:
 			--entrypoint /bin/bash \
 			python:3.9 \
 				-c 'rm -f /data/test_core.tap && \
+					find /data/src -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null; true && \
 					python -m venv /tmp/client && \
 					echo "[info] installing requirements-test.txt" && \
 					(cd /data && /tmp/client/bin/pip install --upgrade pip && /tmp/client/bin/pip install -r requirements-test.txt) && \
