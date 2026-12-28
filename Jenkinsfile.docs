@@ -12,7 +12,7 @@ pipeline {
       steps {
         sshagent(credentials: [bitbucketCredentialsSsh]) {
           sh "rm -rf .justice-codegen-sdk"
-          sh "git clone --depth 1 git@bitbucket.org:accelbyte/justice-codegen-sdk.git .justice-codegen-sdk"
+          sh "git clone --depth 1 git@ssh.bitbucket.org:accelbyte/justice-codegen-sdk.git .justice-codegen-sdk"
         }
         sh "make test_broken_link SDK_MD_CRAWLER_PATH=.justice-codegen-sdk/tools/md-crawler"
       }

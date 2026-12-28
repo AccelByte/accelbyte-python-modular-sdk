@@ -49,7 +49,7 @@ pipeline {
       steps {    
         sh "rm -rf .justice-codegen-sdk-mock-server" 
         sshagent(credentials: [bitbucketCredentialsSsh]) {
-          sh "git clone --depth 1 git@bitbucket.org:accelbyte/justice-codegen-sdk-mock-server.git .justice-codegen-sdk-mock-server"
+          sh "git clone --depth 1 git@ssh.bitbucket.org:accelbyte/justice-codegen-sdk-mock-server.git .justice-codegen-sdk-mock-server"
         }       
         sh "make test_cli SDK_MOCK_SERVER_PATH=.justice-codegen-sdk-mock-server"
       }

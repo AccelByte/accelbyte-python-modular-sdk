@@ -60,9 +60,9 @@ pipeline {
           sh "rm -rf ${sdkSpecRepoName}"
 
           sshagent(credentials: [bitbucketCredentialsSsh]) {
-            sh "git clone --branch ${sdkCodegenGenerateBranchName} --depth 1 git@bitbucket.org:accelbyte/${sdkCodegenRepoName}.git ${sdkCodegenPath}"
-            sh "git clone --depth 1 git@bitbucket.org:accelbyte/${mockServerRepoName}.git ${mockServerPath}"
-            sh "git clone --depth 50 git@bitbucket.org:accelbyte/${sdkSpecRepoName}.git ${sdkSpecPath}"
+            sh "git clone --branch ${sdkCodegenGenerateBranchName} --depth 1 git@ssh.bitbucket.org:accelbyte/${sdkCodegenRepoName}.git ${sdkCodegenPath}"
+            sh "git clone --depth 1 git@ssh.bitbucket.org:accelbyte/${mockServerRepoName}.git ${mockServerPath}"
+            sh "git clone --depth 50 git@ssh.bitbucket.org:accelbyte/${sdkSpecRepoName}.git ${sdkSpecPath}"
           }
 
           dir(sdkSpecPath) {
