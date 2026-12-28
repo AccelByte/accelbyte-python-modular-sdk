@@ -42,6 +42,8 @@ echo "[build] building $PKG_PATH ($VERSION) - .."
 
 if [[ "$DRYRUN" -ne 1 ]]; then
   docker run --rm --tty \
+    --user "$(id -u):$(id -g)" \
+    --env HOME=/tmp \
     --volume "$(readlink -f "$PKG_PATH")":/data \
     --workdir /data \
     --entrypoint /bin/sh \

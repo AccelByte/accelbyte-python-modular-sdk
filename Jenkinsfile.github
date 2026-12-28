@@ -24,7 +24,18 @@ pipeline {
   agent {
     label "${agentLabel}"
   }
+  options {
+    // checkout is done in the 'Checkout' stage, after file ownership is restored
+    skipDefaultCheckout()
+  }
   stages {
+    stage('Checkout') {
+      steps {
+        // root-owned files left by earlier docker runs make the workspace wipe fail
+        sh 'docker run --rm -v "$WORKSPACE":/data alpine chown -R "$(id -u):$(id -g)" /data'
+        checkout scm
+      }
+    }
     stage('Prepare') {
       steps {
         script {
